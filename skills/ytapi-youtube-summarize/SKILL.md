@@ -1,7 +1,7 @@
 ---
 name: ytapi-youtube-summarize
-description: "Summarize a YouTube video, or the latest videos of a channel, into notes with key points, quotes and timestamped links, using transcripts from the YTAPI API. Use when the user shares a YouTube link and asks what it says, wants a TL;DR, notes, chapters, key takeaways or a digest of a creator's new uploads. Works on servers and cloud agents where direct YouTube fetching is blocked. 中文：总结 YouTube 视频、生成笔记。"
-version: 1.2.0
+description: "Summarize a YouTube, TikTok, Instagram, X or Facebook video, or the latest videos of a YouTube channel, into notes with key points, quotes and timestamped links, using YTAPI transcripts and AI transcription. Use when the user shares a video link and asks what it says, wants a TL;DR, notes, chapters, key takeaways or a digest of a creator's new uploads. 中文：总结 YouTube / TikTok / Instagram / X / Facebook 视频、生成笔记。"
+version: 2.0.0
 homepage: https://ytapi.dev
 license: MIT-0
 required_environment_variables:
@@ -33,11 +33,12 @@ Turn a YouTube video, or a channel's new uploads, into notes, using transcripts 
 ## YTAPI tools
 
 If this session already has the YTAPI tools (`get_transcript`,
-`get_video_info`, `get_video_details`, `get_video_heatmap`, `get_comments`,
-`search_youtube`, `get_channel`, `get_channel_videos`,
-`get_playlist_videos`), from the YTAPI connector or plugin, use them: they
-need no API key and no `curl`. The REST API below is for when those tools
-are missing, or for what they don't cover, such as batches.
+`transcribe_video`, `get_video_info`, `get_video_details`,
+`get_video_heatmap`, `get_comments`, `search_youtube`, `get_channel`,
+`get_channel_videos`, `get_playlist_videos`, `get_balance`), from the YTAPI
+connector or plugin, use them: they need no API key and no `curl`. The REST
+API below is for when those tools are missing, or for what they don't cover,
+such as batches.
 
 ## Setup
 
@@ -64,6 +65,9 @@ with their email (200 credits, no card). Send the key as
 
    `segments` holds `text` with `start` seconds. For a shorter file without
    timestamps, use `format=text`.
+   For a TikTok, Instagram, X or Facebook link—or a YouTube video without
+   captions—use `POST /v1/transcriptions` with `Prefer: wait` (1 credit for
+   native captions, 2 credits per started minute for AI audio on paid packs).
 
 3. Write the summary in the user's language:
    - one or two sentences on what the video is about;
