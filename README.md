@@ -1,7 +1,8 @@
-# YouTube skills for AI agents
+# Video transcript & YouTube skills for AI agents
 
-Agent skills for YouTube transcripts, search, channels and playlists, powered
-by [YTAPI](https://ytapi.dev/?utm_source=skill&utm_medium=readme). They work with Claude Code, Codex, Cursor,
+Agent skills for YouTube, TikTok, Instagram, X and Facebook transcripts and AI
+transcription—plus YouTube search, channels, playlists and comments—powered by
+[YTAPI](https://ytapi.dev/?utm_source=skill&utm_medium=readme). They work with Claude Code, Codex, Cursor,
 OpenClaw, Hermes Agent and any agent that reads [Agent Skills](https://agentskills.io).
 
 Plain HTTPS calls with `curl`, nothing else to install. They also work where
@@ -70,8 +71,8 @@ hermes skills install skills-sh/ytapi/youtube-skills/skills/ytapi
 
 | Skill | What it does |
 | --- | --- |
-| [`ytapi`](skills/ytapi/SKILL.md) | Everything below in one skill: transcripts, video details, comments, most replayed moments, search, channels, playlists, batches |
-| [`ytapi-youtube-transcript`](skills/ytapi-youtube-transcript/SKILL.md) | Transcripts and subtitles: text, Markdown, timestamped JSON, SRT, VTT, any language |
+| [`ytapi`](skills/ytapi/SKILL.md) | Everything below in one skill: 5-platform transcripts & AI transcription (YouTube, TikTok, Instagram, X, Facebook), video details, comments, most replayed moments, search, channels, playlists, batches |
+| [`ytapi-youtube-transcript`](skills/ytapi-youtube-transcript/SKILL.md) | Transcripts, subtitles and AI transcription for YouTube, TikTok, Instagram, X and Facebook: text, Markdown, timestamped JSON, SRT, VTT, any language |
 | [`ytapi-youtube-search`](skills/ytapi-youtube-search/SKILL.md) | Search videos, channels, playlists and Shorts, then read the results |
 | [`ytapi-youtube-channels`](skills/ytapi-youtube-channels/SKILL.md) | Channel profiles, latest uploads, all videos, playlists |
 | [`ytapi-youtube-summarize`](skills/ytapi-youtube-summarize/SKILL.md) | Summaries and notes of a video or a channel's new uploads, with timestamped links |

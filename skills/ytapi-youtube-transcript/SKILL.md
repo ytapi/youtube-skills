@@ -1,7 +1,7 @@
 ---
 name: ytapi-youtube-transcript
-description: "Get the transcript, subtitles or captions of a YouTube video (plain text, Markdown, timestamped JSON, SRT or VTT, any language) through the YTAPI API. Use when the user shares a YouTube link or video ID and wants what was said: to read, summarize, quote, translate or search it. Also use when yt-dlp or youtube-transcript-api fails with HTTP 429, a bot check or an IP block, common on servers and cloud agents. 中文：YouTube 字幕、视频文字稿。"
-version: 1.2.0
+description: "Get the transcript, subtitles or AI transcription of a YouTube, TikTok, Instagram, X or Facebook video (plain text, Markdown, timestamped JSON, SRT or VTT, any language) through the YTAPI API. Use when the user shares a video link or ID and wants what was said: to read, summarize, quote, translate or search it. Also use when yt-dlp or youtube-transcript-api fails with HTTP 429, a bot check or an IP block. 中文：YouTube、TikTok、Instagram、X、Facebook 视频字幕与 AI 转录。"
+version: 2.0.0
 homepage: https://ytapi.dev
 license: MIT-0
 required_environment_variables:
@@ -22,22 +22,24 @@ metadata:
         required: false
         description: "YTAPI API key (sk_...). If it is not set, the skill can create a free account and key with the user's email."
   hermes:
-    tags: [youtube, transcript, subtitles, captions, srt, vtt]
+    tags: [youtube, tiktok, instagram, x, facebook, transcript, transcription, subtitles, captions, srt, vtt]
     category: media
 ---
 
-# YouTube transcripts
+# Video transcripts (YouTube, TikTok, Instagram, X & Facebook)
 
-Transcripts and subtitles for any YouTube video with captions, from [YTAPI](https://ytapi.dev/?utm_source=skill&utm_medium=skill-file).
+Transcripts, subtitles and AI audio transcription for YouTube, TikTok,
+Instagram, X and Facebook videos from [YTAPI](https://ytapi.dev/?utm_source=skill&utm_medium=skill-file).
 
 ## YTAPI tools
 
 If this session already has the YTAPI tools (`get_transcript`,
-`get_video_info`, `get_video_details`, `get_video_heatmap`, `get_comments`,
-`search_youtube`, `get_channel`, `get_channel_videos`,
-`get_playlist_videos`), from the YTAPI connector or plugin, use them: they
-need no API key and no `curl`. The REST API below is for when those tools
-are missing, or for what they don't cover, such as batches.
+`transcribe_video`, `get_video_info`, `get_video_details`,
+`get_video_heatmap`, `get_comments`, `search_youtube`, `get_channel`,
+`get_channel_videos`, `get_playlist_videos`, `get_balance`), from the YTAPI
+connector or plugin, use them: they need no API key and no `curl`. The REST
+API below is for when those tools are missing, or for what they don't cover,
+such as batches.
 
 ## Setup
 
@@ -67,7 +69,25 @@ curl -s "https://api.ytapi.dev/v1/transcripts?video_id=VIDEO_ID_OR_URL&format=te
   (`available_languages`, each `manual` or `asr`).
 - Long videos give long transcripts: save to a file and read it in parts.
 - `404 language_not_found` / `captions_disabled`: no captions in those
-  languages, or none at all. Try `languages=*`.
+  languages, or none at all. Try `languages=*`, or transcribe the audio with
+  `POST /v1/transcriptions` below.
+
+## TikTok, Instagram, X, Facebook & AI transcription
+
+```bash
+curl -s -X POST "https://api.ytapi.dev/v1/transcriptions" \
+  -H "Authorization: Bearer $YTAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Prefer: wait" \
+  -d '{"url":"VIDEO_URL","mode":"auto","format":"text"}'
+```
+
+If the response status is `queued` or `running` (`202`), poll
+`GET /v1/transcriptions/{id}?format=text` (free) until `succeeded` or
+`failed`. Native captions (TikTok & Facebook with `mode: "native"` or
+`auto`) cost **1 credit**; AI audio transcription costs **2 credits per
+started minute** (requires a paid credit pack). Check remaining balance and
+AI minutes for free with `GET /v1/balance`.
 
 ## Credits and errors
 

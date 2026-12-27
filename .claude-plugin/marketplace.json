@@ -4,12 +4,12 @@
     "name": "YTAPI",
     "email": "hello@ytapi.dev"
   },
-  "description": "YTAPI plugins for Claude Code: YouTube transcripts, summaries, search and channels.",
+  "description": "YTAPI plugins for Claude Code: transcripts and AI transcription for YouTube, TikTok, Instagram, X and Facebook, plus YouTube search and channels.",
   "plugins": [
     {
       "name": "ytapi",
       "source": "./plugins/ytapi",
-      "description": "YouTube transcripts, search, channels and playlists in Claude: the YTAPI MCP server with OAuth sign-in, plus skills for summaries, channel digests, research and channel analysis."
+      "description": "Transcripts and AI transcription for YouTube, TikTok, Instagram, X and Facebook, plus YouTube search, channels and playlists in Claude: the YTAPI MCP server with OAuth sign-in, plus skills for summaries, channel digests, research and channel analysis."
     }
   ]
 }

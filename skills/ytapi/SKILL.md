@@ -1,7 +1,7 @@
 ---
 name: ytapi
-description: "YouTube transcripts, video details, comments, most replayed moments, search, channels and playlists through the YTAPI REST API. Use when a YouTube video, channel, playlist, @handle or video ID comes up, or YouTube could answer the question: summarize or quote a video, translate or search what was said, read what viewers say in the comments, find the most rewatched part, research a topic or creator, list a channel's uploads, read a playlist. Also use when local fetching (yt-dlp, youtube-transcript-api) fails with HTTP 429, 'Sign in to confirm you're not a bot' or an IP block, which is common on servers and cloud agents. 中文：YouTube 字幕、视频总结、频道和播放列表。Not for uploading videos or managing a YouTube account."
-version: 1.2.0
+description: "Video transcripts and AI transcription for YouTube, TikTok, Instagram, X and Facebook, plus YouTube video details, comments, most replayed moments, search, channels and playlists through the YTAPI REST API. Use when a YouTube, TikTok, Instagram, X or Facebook video link, channel, playlist, @handle or video ID comes up: transcribe or summarize a video, quote or translate what was said, read comments, find the most rewatched part, research a topic or creator, list a channel's uploads or read a playlist. Also use when local fetching (yt-dlp, youtube-transcript-api) fails with HTTP 429, 'Sign in to confirm you're not a bot' or an IP block. 中文：YouTube、TikTok、Instagram、X、Facebook 字幕与 AI 转录、视频总结、频道和播放列表。Not for uploading videos or managing accounts."
+version: 2.0.0
 homepage: https://ytapi.dev
 license: MIT-0
 required_environment_variables:
@@ -22,23 +22,25 @@ metadata:
         required: false
         description: "YTAPI API key (sk_...). If it is not set, the skill can create a free account and key with the user's email."
   hermes:
-    tags: [youtube, transcripts, subtitles, captions, video, comments, search, channels, playlists]
+    tags: [youtube, tiktok, instagram, x, facebook, transcripts, transcription, subtitles, captions, video, comments, search, channels, playlists]
     category: media
 ---
 
-# YTAPI: YouTube data for agents
+# YTAPI: Video transcripts & YouTube data for agents
 
-Transcripts, video details, comments, search, channels and playlists from
-[YTAPI](https://ytapi.dev/?utm_source=skill&utm_medium=skill-file). Plain HTTPS with `curl`; nothing to install.
+Transcripts and AI audio transcription for YouTube, TikTok, Instagram, X and
+Facebook, plus YouTube video details, comments, search, channels and playlists
+from [YTAPI](https://ytapi.dev/?utm_source=skill&utm_medium=skill-file). Plain HTTPS with `curl`; nothing to install.
 
 ## YTAPI tools
 
 If this session already has the YTAPI tools (`get_transcript`,
-`get_video_info`, `get_video_details`, `get_video_heatmap`, `get_comments`,
-`search_youtube`, `get_channel`, `get_channel_videos`,
-`get_playlist_videos`), from the YTAPI connector or plugin, use them: they
-need no API key and no `curl`. The REST API below is for when those tools
-are missing, or for what they don't cover, such as batches.
+`transcribe_video`, `get_video_info`, `get_video_details`,
+`get_video_heatmap`, `get_comments`, `search_youtube`, `get_channel`,
+`get_channel_videos`, `get_playlist_videos`, `get_balance`), from the YTAPI
+connector or plugin, use them: they need no API key and no `curl`. The REST
+API below is for when those tools are missing, or for what they don't cover,
+such as batches.
 
 ## Setup
 
@@ -76,6 +78,32 @@ curl -s "https://api.ytapi.dev/v1/transcripts?video_id=VIDEO_ID_OR_URL&format=te
   captions, `asr` = auto-generated).
 - Long videos give long transcripts: save to a file and read it in parts
   instead of loading it all at once.
+
+## Multi-platform & AI transcription (TikTok, Instagram, X, Facebook & captionless YouTube)
+
+Use `POST /v1/transcriptions` for any public TikTok, Instagram, X or Facebook
+video link, or when a YouTube video has no captions (`404 captions_disabled`).
+
+```bash
+# Submit (Prefer: wait returns immediately when fast, otherwise 202 with a job id)
+curl -s -X POST "https://api.ytapi.dev/v1/transcriptions" \
+  -H "Authorization: Bearer $YTAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Prefer: wait" \
+  -d '{"url":"https://www.tiktok.com/@creator/video/1234567890","mode":"auto","format":"text"}'
+
+# Poll if status is queued or running (free)
+curl -s "https://api.ytapi.dev/v1/transcriptions/JOB_ID?format=text" \
+  -H "Authorization: Bearer $YTAPI_API_KEY"
+
+# Check credit balance and remaining AI transcription minutes (free)
+curl -s "https://api.ytapi.dev/v1/balance" -H "Authorization: Bearer $YTAPI_API_KEY"
+curl -s "https://api.ytapi.dev/v1/transcriptions/allowance" -H "Authorization: Bearer $YTAPI_API_KEY"
+```
+
+- `mode`: `auto` (default on TikTok/Instagram/X/Facebook: native captions when available, else AI audio), `native` (TikTok & Facebook native captions only — **1 credit**, available on free accounts), `generate` (AI speech-to-text, default on YouTube — **2 credits per started minute**, requires a paid credit pack; up to 20% of purchased credits can be used for AI audio).
+- Check `status` (`queued` / `running` / `succeeded` / `failed`), `result.source` (`native` or `ai`) and `credits_charged`.
+- Ask the user before transcribing a long video with AI audio.
 
 ## Video details
 

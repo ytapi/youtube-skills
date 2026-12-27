@@ -1,18 +1,22 @@
 ---
 name: youtube-summarize
-description: "Summarize a YouTube video into key points, quotes and timestamped links, or answer questions about what it says, using the YTAPI tools. Use when the user shares a YouTube link or video ID and wants a summary, TL;DR, notes, chapters, quotes, a translation, or an answer from the video. 中文：总结 YouTube 视频、生成笔记。"
+description: "Summarize a YouTube, TikTok, Instagram, X or Facebook video into key points, quotes and timestamped links, or answer questions about what it says, using the YTAPI tools. Use when the user shares a video link or ID and wants a summary, TL;DR, notes, chapters, quotes, a translation, or an answer from the video. 中文：总结 YouTube、TikTok、Instagram、X、Facebook 视频、生成笔记。"
 ---
 
 # Summarize a YouTube video
 
-Use the YTAPI tools (`get_transcript`, `get_video_info`). If they are not
-available, ask the user to connect YTAPI: in Claude, Customize → Connectors;
-in Claude Code, run `/mcp` and sign in to `ytapi`.
+Use the YTAPI tools (`get_transcript`, `transcribe_video`, `get_video_info`,
+`get_balance`). If they are not available, ask the user to connect YTAPI: in
+Claude, Customize → Connectors; in Claude Code, run `/mcp` and sign in to
+`ytapi`.
 
 ## Steps
 
-1. Call `get_transcript` with the video ID or URL. Keep the default
-   `markdown` format: it has `[m:ss]` timestamps you need for links.
+1. For a YouTube link or ID, call `get_transcript` (default `markdown` format
+   has `[m:ss]` timestamps for links). For a TikTok, Instagram, X or Facebook
+   link—or when YouTube returns no captions—call `transcribe_video` (native
+   captions cost 1 credit; AI audio costs 2 credits per started minute on paid
+   packs; ask before running AI audio on long videos).
 2. If the result ends with an offset, call `get_transcript` again with that
    `offset` until you have the whole transcript. Later pages of the same
    transcript are free.
